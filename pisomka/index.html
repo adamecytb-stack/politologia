@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Písomka – napíš všetko, čo vieš</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#f2f4f8;--card:#fff;--soft:#f5f6f8;--line:#e2e6ee;--ink:#12141a;--muted:#5d6577;--faint:#9aa1ae;
+    --hl:#ffe27a;--easy:#eef4fd;--easy-line:#d3e1f7;--easy-ink:#1f4fae;--tip:#fff8e1;--tip-line:#f0d98e;--tip-ink:#7a5300;
+    --ok:#13803b;--ok-soft:#e8f6ed;--ok-ink:#0e5f2c;--bad:#c52a1f;--bad-soft:#fcedeb;
+    --tc:#2349d8;--tsoft:#eaf0ff;--tink:#1a36a6;
+    --font:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  }
+  body.tB{--tc:#b45309;--tsoft:#fdf1e2;--tink:#8a3f06;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;}
+  .wrap{max-width:720px;margin:0 auto;min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 16px 48px;display:flex;flex-direction:column;gap:16px;}
+  h1{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.5px;margin:0;}
+  h2{font-size:21px;font-weight:800;line-height:1.25;margin:0;}
+  h3{font-size:18px;font-weight:700;margin:0;}
+  p{margin:0;}
+  .muted{color:var(--muted);} .small{font-size:14px;}
+  .label{font-size:12.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(18,20,26,.05);display:flex;flex-direction:column;gap:12px;}
+  .card.acc{border:2px solid var(--tc);}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:8px 18px;border:none;border-radius:14px;cursor:pointer;background:var(--tc);color:#fff;font-size:17px;font-weight:700;text-align:center;line-height:1.25;}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);min-height:50px;font-size:16px;}
+  .btn.soft{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:50px;font-size:16px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .back{height:44px;padding:0 12px 0 4px;margin-left:-6px;border:none;background:transparent;border-radius:10px;display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;align-self:flex-start;}
+  .linkbtn{background:none;border:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;}
+  .pill{align-self:flex-start;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--tsoft);color:var(--tink);}
+  /* domov */
+  .tcard{width:100%;min-width:0;flex-direction:row;align-items:center;gap:14px;text-align:left;cursor:pointer;font-size:16px;}
+  .tbadge{flex:0 0 46px;height:46px;border-radius:13px;background:var(--tc);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;}
+  .tcard .tb{flex:1;display:flex;flex-direction:column;gap:4px;}
+  .tcard .tt{font-weight:800;font-size:18px;line-height:1.25;}
+  .tcard .ts{font-size:14px;color:var(--muted);line-height:1.35;}
+  .tA{--tc:#2349d8;--tsoft:#eaf0ff;--tink:#1a36a6;}
+  .tBc{--tc:#b45309;--tsoft:#fdf1e2;--tink:#8a3f06;}
+  .plan{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;}
+  .plan li::marker{font-weight:800;color:var(--tc);}
+  /* ucivo */
+  .lc b{background:linear-gradient(transparent 50%,var(--hl) 50%);padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  .lc{font-size:16.5px;line-height:1.55;display:flex;flex-direction:column;gap:10px;}
+  .lc ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;}
+  .lc ul ul{margin-top:6px;}
+  .lc li::marker{color:var(--tc);font-weight:800;}
+  .sechead{display:flex;align-items:center;gap:10px;}
+  .secn{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tc);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .easy{background:var(--easy);border:1px solid var(--easy-line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;}
+  .tipbox{background:var(--tip);border:1px solid var(--tip-line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;}
+  .nl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;}
+  .easy .nl{color:var(--easy-ink);} .tipbox .nl{color:var(--tip-ink);}
+  .lc .easy b,.lc .tipbox b,.lc .extra b,.mn b{background:none;padding:0;}
+  .extra{border:1px dashed #c6ccd6;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5;color:var(--muted);}
+  .extra .nl{font-size:12px;}
+  .tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;}
+  .tbl th,.tbl td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;}
+  .tbl th{font-size:13px;color:var(--muted);border-top:none;}
+  .tbl td:first-child{font-weight:700;white-space:nowrap;}
+  .bad-t{color:var(--bad);} .ok-t{color:var(--ok-ink);}
+  /* mnemo */
+  .mn{display:flex;flex-direction:column;gap:10px;}
+  .mrow{display:flex;gap:12px;align-items:flex-start;}
+  .mbig{flex:0 0 auto;min-width:54px;padding:6px 10px;border-radius:12px;background:var(--tc);color:#fff;font-weight:800;font-size:19px;text-align:center;letter-spacing:1px;}
+  .mrow .mt{flex:1;font-size:15.5px;line-height:1.45;}
+  /* tree */
+  .tree{font-size:15.5px;line-height:1.45;}
+  .tree ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--tsoft);}
+  .tree>ul{padding-left:0;border-left:none;}
+  .tree li{padding:3px 0 3px 10px;position:relative;}
+  .tree li::before{content:"";position:absolute;left:-18px;top:14px;width:22px;border-top:2px solid var(--tsoft);}
+  .tree>ul>li::before{display:none;}
+  .tree .n0{font-weight:800;font-size:17px;color:var(--tink);}
+  .tree .n1{font-weight:800;}
+  .tree .d{color:var(--muted);}
+  /* pisanie */
+  .txtin{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #cfd4dc;background:var(--card);font-family:inherit;font-size:17px;color:var(--ink);outline:none;line-height:1.45;}
+  textarea.txtin{min-height:300px;resize:vertical;}
+  input.txtin{height:52px;padding:0 14px;}
+  .txtin:focus{border-color:var(--tc);box-shadow:0 0 0 3px var(--tsoft);}
+  .txtin.okin{border-color:var(--ok);background:var(--ok-soft);} .txtin.badin{border-color:var(--bad);background:var(--bad-soft);}
+  .inrow{display:flex;gap:10px;align-items:center;}
+  .inrow .ix{flex:0 0 18px;font-weight:800;color:var(--tc);}
+  /* vysledok */
+  .grade{font-size:72px;font-weight:800;line-height:1;letter-spacing:-2px;text-align:center;color:var(--tc);}
+  .fact{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent;font-size:15.5px;line-height:1.4;text-align:left;background:none;width:100%;color:var(--ink);}
+  .fact .ic{flex:0 0 24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;background:var(--bad);}
+  .fact.on{background:var(--ok-soft);} .fact.on .ic{background:var(--ok);}
+  .fact.off{background:var(--bad-soft);}
+  .fact.man.on .ic{background:#5c8f6c;}
+  .gh{font-weight:800;font-size:15px;color:var(--tink);margin-top:8px;}
+  .sbar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;}
+  .sbar span{display:block;height:8px;background:var(--tc);}
+  .foot{font-size:13.5px;color:var(--muted);padding:0 4px;}
+  @media (hover:hover){.btn:hover{filter:brightness(.93);} .btn.ghost:hover,.btn.soft:hover{filter:none;background:var(--soft);} .tcard:hover{border-color:var(--tc);}}
+  @media print{.noprint{display:none!important;} body{background:#fff;} .card{box-shadow:none;break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= OBSAH (z jeho zošita) ======================= */
+const TOPICS = [
+{
+  id:"A", cls:"tA",
+  title:"Formy štátu",
+  sub:"forma vlády · územno-organizačná štruktúra · štátny režim",
+  mnem:`
+   <div class="mrow"><div class="mbig">3?</div><div class="mt"><b>3 otázky o štáte = 3 časti odpovede:</b><br>1. <b>KTO je na čele?</b> → forma vlády<br>2. <b>AKO je poskladaný?</b> → územno-organizačná štruktúra<br>3. <b>AKO sa správa k ľuďom?</b> → štátny režim</div></div>
+   <div class="mrow"><div class="mbig">P P</div><div class="mt">Republiky: <b>P</b>rezidentská, <b>P</b>arlamentná</div></div>
+   <div class="mrow"><div class="mbig">ASK</div><div class="mt">Monarchie: <b>A</b>bsolutistická, <b>S</b>tavovská, <b>K</b>onštitučná („ask“ = spýtaj sa kráľa)</div></div>
+   <div class="mrow"><div class="mbig">U Z</div><div class="mt"><b>U</b>nitárny (centralizovaný / decentralizovaný) · <b>Z</b>ložený → <b>F K Ú</b> (federácia, konfederácia, únia)</div></div>
+   <div class="mrow"><div class="mbig">D A D</div><div class="mt">Režimy: <b>D</b>iktatúra – <b>A</b>utoritatívny (v strede) – <b>D</b>emokracia</div></div>
+   <div class="mrow"><div class="mbig">✋5</div><div class="mt">Diktatúru a demokraciu porovnaj na 5 prstoch: <b>výmena vlády – médiá – voľby – ľudské práva – súdy</b> (pri demokracii navyše: občania sa podieľajú na moci)</div></div>`,
+  tree:`<ul>
+   <li><span class="n0">Formy štátu</span><ul>
+    <li><span class="n1">1. Forma vlády</span><ul>
+      <li>Republika <span class="d">– hlava štátu volená</span><ul><li>prezidentská <span class="d">– L a E oddelené a vyvážené</span></li><li>parlamentná <span class="d">– L nadradená E</span></li></ul></li>
+      <li>Monarchia <span class="d">– hlava štátu dedičná</span><ul><li>absolutistická <span class="d">– o moc sa nedelí</span></li><li>stavovská <span class="d">– volí ju privilegovaná vrstva</span></li><li>konštitučná <span class="d">– delí sa s voleným parlamentom</span></li></ul></li></ul></li>
+    <li><span class="n1">2. Územno-organizačná štruktúra</span><ul>
+      <li>Unitárny štát <span class="d">– jedna centralizovaná mocenská štruktúra</span><ul><li>centralizovaný</li><li>decentralizovaný</li></ul></li>
+      <li>Zložený štát <span class="d">– centrum sa delí o moc s regiónmi, „viac štátov v jednom“</span><ul><li>federácia <span class="d">– pevný zväzok</span></li><li>konfederácia</li><li>únia <span class="d">– voľný zväzok</span></li></ul></li></ul></li>
+    <li><span class="n1">3. Štátny režim</span><ul>
+      <li>Diktatúra <span class="d">– 5 znakov</span></li><li>Autoritatívny režim <span class="d">– medzistupeň</span></li><li>Demokracia <span class="d">– 6 znakov</span></li></ul></li>
+   </ul></li></ul>`,
+  sections:[
+   { name:"Forma vlády", kw:[["forma vlad","formy vlad","forme vlad","formou vlad"]],
+     learn:`
+      <p>Podľa formy vlády sú štáty <b>republiky</b> a <b>monarchie</b>. Rozdiel je v tom, ako sa človek dostane na čelo štátu.</p>
+      <ul>
+       <li><b>Republika</b>: hlava štátu je <b>volená</b>.
+        <ul><li><b>prezidentská</b>: legislatíva a exekutíva sú <b>oddelené a vyvážené</b></li>
+            <li><b>parlamentná</b>: legislatíva je exekutíve <b>nadradená</b></li></ul></li>
+       <li><b>Monarchia</b>: hlava štátu je <b>dedičná</b>.
+        <ul><li><b>absolutistická</b>: hlava štátu sa o moc <b>nedelí</b></li>
+            <li><b>stavovská</b>: hlava štátu je volená <b>privilegovanou vrstvou</b></li>
+            <li><b>konštitučná</b>: hlava štátu sa delí o moc s <b>voleným parlamentom</b></li></ul></li>
+      </ul>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Republika: prezidenta si niekto <b>zvolí</b>. Monarchia: kráľ je kráľom, lebo sa narodil do správnej rodiny. V prezidentskej republike je parlament a prezident s vládou „rovnako silní“. V parlamentnej (ako Slovensko) má hlavné slovo parlament.</div>
+      <div class="extra"><span class="nl">Príklady navyše, ak chceš (nie sú v zošite)</span>prezidentská republika: USA · parlamentná republika: Slovensko · konštitučná monarchia: Veľká Británia · absolutistická monarchia: Saudská Arábia</div>`,
+     facts:[
+      {t:"Republika: hlava štátu je volená", kw:[["republik"],["volen","voli","volb"]]},
+      {t:"Prezidentská republika: legislatíva a exekutíva sú oddelené a vyvážené", kw:[["prezidentsk"],["oddelen","vyvazen","rovnak"]]},
+      {t:"Parlamentná republika: legislatíva je exekutíve nadradená", kw:[["parlamentn"],["nadraden","nad exek","silnejs"]]},
+      {t:"Monarchia: hlava štátu je dedičná", kw:[["monarch"],["dedic","dedi","zdedi"]]},
+      {t:"Absolutistická monarchia: hlava štátu sa o moc nedelí", kw:[["absolut"],["nedeli","sama","sam","neobmedz","nikym","s nikym"]]},
+      {t:"Stavovská monarchia: hlavu štátu volí privilegovaná vrstva", kw:[["stavovsk"],["privileg","vrstv","slacht"]]},
+      {t:"Konštitučná monarchia: hlava štátu sa delí o moc s voleným parlamentom", kw:[["konstituc"],["parlament"]]}
+     ]},
+   { name:"Územno-organizačná štruktúra", kw:[["uzemn","organizacn","usporiadan"]],
+     learn:`
+      <p>Podľa územno-organizačnej štruktúry sú štáty <b>unitárne</b> a <b>zložené</b>. Rozdiel je v tom, či sa moc delí medzi centrum a regióny.</p>
+      <ul>
+       <li><b>Unitárne štáty</b>: majú <b>jednu centralizovanú mocenskú štruktúru</b>.
+        <ul><li><b>centralizované</b></li><li><b>decentralizované</b></li></ul></li>
+       <li><b>Zložené štáty</b>: centrálna mocenská štruktúra sa <b>delí o moc s regionálnymi</b>, sú to akoby <b>„viac štátov v jednom štáte“</b>.
+        <ul><li><b>federácie</b>: <b>pevný</b> zväzok štátov</li>
+            <li><b>konfederácie</b></li>
+            <li><b>únie</b>: <b>voľný</b> zväzok štátov</li></ul></li>
+      </ul>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Unitárny štát = jedna vláda pre celé územie (Slovensko). Zložený štát = viac menších „štátov“, ktoré majú aj svoje vlády, a nad nimi je spoločná centrálna moc (napr. Nemecko má spolkové krajiny). Centralizovaný = skoro všetko sa rozhoduje v hlavnom meste, decentralizovaný = časť rozhodovania majú kraje a obce.</div>
+      <div class="extra"><span class="nl">Pozor</span>V tvojom zošite je „voľný zväzok štátov“ pri <b>únii</b>. V učebniciach sa „voľný zväzok“ píše najmä pri <b>konfederácii</b>. Bezpečné je napísať: <i>federácia – pevný zväzok, konfederácia a únia – voľnejší zväzok štátov</i>. Prečiarknuté veci zo zošita (symetrické/asymetrické federácie, druhy únií) písať nemusíš.</div>`,
+     facts:[
+      {t:"Unitárny štát: jedna centralizovaná mocenská štruktúra", kw:[["unitarn"],["jedn","centraliz"]]},
+      {t:"Unitárne štáty sú centralizované a decentralizované", kw:[["decentraliz"]]},
+      {t:"Zložený štát: centrálna moc sa delí o moc s regionálnymi („viac štátov v jednom“)", kw:[["zlozen"],["region","viac stat","viacero stat","v jednom","viac statov"]]},
+      {t:"Federácia: pevný zväzok štátov", kw:[["federac"],["pevn"]]},
+      {t:"Konfederácia", kw:[["konfederac"]]},
+      {t:"Únia: voľný zväzok štátov", kw:[["uni"],["voln"]]}
+     ]},
+   { name:"Štátny režim", kw:[["rezim"]],
+     learn:`
+      <p>Podľa štátneho režimu sú štáty <b>diktatúry</b>, <b>autoritatívne režimy</b> a <b>demokracie</b>. Režim hovorí, ako sa štát správa k ľuďom.</p>
+      <p><b>Diktatúra</b>:</p>
+      <ul><li>vládnucu skupinu <b>nie je možné vymeniť bez násilia</b></li>
+          <li><b>médiá sú kontrolované</b> štátnou mocou</li>
+          <li><b>voľby sú manipulované</b> štátom</li>
+          <li><b>nedodržiavajú sa ľudské práva</b></li>
+          <li><b>súdny systém</b> rozhoduje <b>podľa želaní vládnucej skupiny</b></li></ul>
+      <p><b>Autoritatívne režimy</b>: <b>medzistupeň medzi diktatúrou a demokraciou</b>.</p>
+      <p><b>Demokracia</b>:</p>
+      <ul><li>vlády sa <b>menia v pravidelných intervaloch voľbami</b></li>
+          <li>moc je <b>kontrolovaná slobodnými médiami</b></li>
+          <li>občania <b>priamo participujú na moci</b> (podieľajú sa na nej)</li>
+          <li>existuje <b>právny štát</b></li>
+          <li><b>plné všeobecné volebné právo</b></li>
+          <li>sú <b>dodržiavané všetky ľudské práva</b></li></ul>
+      <div class="tipbox"><span class="nl">Trik: zrkadlo</span>Diktatúra a demokracia sú presné opaky. Keď vieš jednu, druhú len otočíš:
+       <table class="tbl" style="margin-top:8px"><tr><th></th><th>Diktatúra</th><th>Demokracia</th></tr>
+        <tr><td>výmena vlády</td><td class="bad-t">len násilím</td><td class="ok-t">pravidelne voľbami</td></tr>
+        <tr><td>médiá</td><td class="bad-t">kontroluje ich štát</td><td class="ok-t">slobodné, kontrolujú moc</td></tr>
+        <tr><td>voľby</td><td class="bad-t">manipulované</td><td class="ok-t">plné všeobecné volebné právo</td></tr>
+        <tr><td>ľudské práva</td><td class="bad-t">nedodržiavajú sa</td><td class="ok-t">dodržiavajú sa všetky</td></tr>
+        <tr><td>súdy</td><td class="bad-t">podľa vládnucej skupiny</td><td class="ok-t">právny štát</td></tr>
+        <tr><td>občania</td><td class="bad-t">–</td><td class="ok-t">priamo participujú na moci</td></tr></table></div>`,
+     facts:[
+      {t:"Diktatúra: vládnucu skupinu nie je možné vymeniť bez násilia", kw:[["diktatur"],["nasil"]]},
+      {t:"Diktatúra: médiá sú kontrolované štátnou mocou", kw:[["medi"],["kontrolovan","ovlad","cenzur","kontroluje stat","stat kontroluje"]]},
+      {t:"Diktatúra: voľby sú manipulované", kw:[["manipul","sfalsov","falos","falsuj"]]},
+      {t:"Diktatúra: nedodržiavajú sa ľudské práva", kw:[["nedodrz","porusuj","neplatia","nerespekt"]]},
+      {t:"Diktatúra: súdy rozhodujú podľa želaní vládnucej skupiny", kw:[["sud"],["zelan","vladnuc","chce","podla"]]},
+      {t:"Autoritatívny režim: medzistupeň medzi diktatúrou a demokraciou", kw:[["autorit"],["medzi","medzistup","stred"]]},
+      {t:"Demokracia: vlády sa menia v pravidelných intervaloch voľbami", kw:[["pravideln"]]},
+      {t:"Demokracia: moc kontrolujú slobodné médiá", kw:[["slobodn","nezavisl"],["medi"]]},
+      {t:"Demokracia: občania priamo participujú na moci", kw:[["particip","podiela","zapaja","priamo","spolurozhod"]]},
+      {t:"Demokracia: existuje právny štát", kw:[["pravn"],["stat"]]},
+      {t:"Demokracia: plné všeobecné volebné právo", kw:[["vseobecn","volebn"]]},
+      {t:"Demokracia: dodržiavajú sa všetky ľudské práva", kw:[["dodrziav","dodrzuj","respektuj","dodrzane","dodrziavane"]]}
+     ]}
+  ],
+  model:`
+   <h3>Formy štátu</h3>
+   <p>Štáty delíme podľa troch hľadísk: podľa <b>formy vlády</b>, podľa <b>územno-organizačnej štruktúry</b> a podľa <b>štátneho režimu</b>.</p>
+   <h3>1. Forma vlády</h3>
+   <p><b>Republika</b> je štát, v ktorom je hlava štátu <b>volená</b>. Republiky sú <b>prezidentské</b>, kde sú legislatíva a exekutíva oddelené a vyvážené, a <b>parlamentné</b>, kde je legislatíva nadradená exekutíve (napr. Slovensko).</p>
+   <p><b>Monarchia</b> je štát, v ktorom je hlava štátu <b>dedičná</b>. Monarchie sú <b>absolutistické</b> (hlava štátu sa o moc nedelí), <b>stavovské</b> (hlava štátu je volená privilegovanou vrstvou) a <b>konštitučné</b> (hlava štátu sa delí o moc s voleným parlamentom).</p>
+   <h3>2. Územno-organizačná štruktúra</h3>
+   <p><b>Unitárne štáty</b> majú jednu centralizovanú mocenskú štruktúru. Môžu byť <b>centralizované</b> alebo <b>decentralizované</b>.</p>
+   <p><b>Zložené štáty</b> sú „viac štátov v jednom štáte“: centrálna mocenská štruktúra sa delí o moc s regionálnymi. Patria sem <b>federácie</b> (pevný zväzok štátov), <b>konfederácie</b> a <b>únie</b> (voľný zväzok štátov).</p>
+   <h3>3. Štátny režim</h3>
+   <p>V <b>diktatúre</b> nie je možné vymeniť vládnucu skupinu bez násilia, médiá sú kontrolované štátnou mocou, voľby sú manipulované štátom, nedodržiavajú sa ľudské práva a súdny systém rozhoduje podľa želaní vládnucej skupiny.</p>
+   <p><b>Autoritatívne režimy</b> sú medzistupňom medzi diktatúrou a demokraciou.</p>
+   <p>V <b>demokracii</b> sa vlády menia v pravidelných intervaloch voľbami, moc je kontrolovaná slobodnými médiami, občania priamo participujú na moci, existuje právny štát, platí plné všeobecné volebné právo a dodržiavajú sa všetky ľudské práva.</p>`
+},
+{
+  id:"B", cls:"tBc",
+  title:"Politický systém SR",
+  sub:"samospráva · Bratislava · NR SR a referendum · prezident a vláda · súdy",
+  mnem:`
+   <div class="mrow"><div class="mbig">⬆</div><div class="mt"><b>Píš zdola nahor:</b> najprv <b>obec</b> (samospráva), potom <b>štát</b> (3 zložky moci).</div></div>
+   <div class="mrow"><div class="mbig">L E J</div><div class="mt"><b>L</b>egislatíva = kto zákony <b>píše</b> (NR SR + referendum)<br><b>E</b>xekutíva = kto podľa nich <b>vládne</b> (prezident + vláda)<br><b>J</b>ustícia = kto podľa nich <b>súdi</b> (Ústavný a Najvyšší súd)</div></div>
+   <div class="mrow"><div class="mbig">150</div><div class="mt">NR SR: <b>150 – 4 – 5 %</b> (poslanci, roky, kvórum) · väčšiny <b>90 / 76 / z prítomných</b></div></div>
+   <div class="mrow"><div class="mbig">5×2</div><div class="mt">Prezident: <b>5 rokov, najviac 2× po sebe</b></div></div>
+   <div class="mrow"><div class="mbig">½</div><div class="mt">Referendum: <b>4 mil. – áno/nie – ½ – nie o daniach ani ľudských právach</b></div></div>
+   <div class="mrow"><div class="mbig">17</div><div class="mt">Bratislava: primátor + mestské zastupiteľstvo, <b>17 mestských častí</b> (starosta + miestne zastupiteľstvo) · Slovensko má asi <b>2 900</b> miest a obcí</div></div>`,
+  tree:`<ul>
+   <li><span class="n0">Politický systém SR</span><ul>
+    <li><span class="n1">1. Samospráva</span> <span class="d">– zdroj moci občania, volená, ~2 900 miest a obcí</span><ul>
+      <li>Bratislava: primátor + mestské zastupiteľstvo</li><li>17 mestských častí: starosta + miestne zastupiteľstvo</li><li>občania volia všetky štyri</li></ul></li>
+    <li><span class="n1">2. Deľba moci (horizontálna)</span> <span class="d">– L, E, J</span></li>
+    <li><span class="n1">3. Legislatíva</span><ul>
+      <li>NR SR <span class="d">– 150 poslancov, 4 roky, 5 %, schvaľuje zákony, väčšiny 90/76/prítomní</span></li>
+      <li>Referendum <span class="d">– ľudové hlasovanie, áno/nie, ½, nie dane ani práva</span></li></ul></li>
+    <li><span class="n1">4. Exekutíva</span><ul>
+      <li>Prezident <span class="d">– hlava štátu, veliteľ, menuje vládu/sudcov/prokurátora, veto, 5 r., 2×</span></li>
+      <li>Vláda <span class="d">– kolektívny orgán, zbor ministrov, predseda vlády, 4 roky, nedôvera</span></li></ul></li>
+    <li><span class="n1">5. Justícia</span> <span class="d">– Ústavný súd a Najvyšší súd SR</span></li>
+   </ul></li></ul>`,
+  sections:[
+   { name:"Samospráva a Bratislava", kw:[["samosprav"]],
+     learn:`
+      <ul><li>pri samospráve je <b>zdrojom moci občania</b></li>
+          <li><b>samospráva je volená</b></li>
+          <li>na Slovensku je asi <b>2 900 miest a obcí</b></li></ul>
+      <p><b>Bratislava</b> má dve úrovne:</p>
+      <ul><li><b>primátor + mestské zastupiteľstvo</b> (ako „parlament“ mesta)</li>
+          <li><b>17 mestských častí</b>, každá má <b>starostu</b> a <b>miestne zastupiteľstvo</b></li></ul>
+      <p><b>Občania volia</b>: <b>primátora</b>, <b>svojho starostu</b>, <b>mestské zastupiteľstvo</b> aj <b>miestne zastupiteľstvo</b>.</p>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Samospráva = obec alebo mesto si o svojich veciach (cesty, škôlky, smeti) rozhoduje samo. O tom, kto rozhoduje, rozhodnú obyvatelia vo voľbách. Primátor je „šéf“ celého mesta, starosta je „šéf“ jednej mestskej časti (napr. Petržalky).</div>`,
+     facts:[
+      {t:"Samospráva: zdrojom moci sú občania", kw:[["samosprav"],["obcan","obyvatel","ludi"]]},
+      {t:"Samospráva je volená", kw:[["samosprav"],["volen","volia","voli","volb"]]},
+      {t:"Na Slovensku je asi 2 900 miest a obcí", kw:[["2900","2 900","2.900"]]},
+      {t:"Bratislava: primátor + mestské zastupiteľstvo", kw:[["primator"],["mestsk"]]},
+      {t:"17 mestských častí", kw:[["17"]]},
+      {t:"Mestská časť: starosta + miestne zastupiteľstvo", kw:[["starost"],["miestn"]]},
+      {t:"Občania volia primátora, starostu, mestské aj miestne zastupiteľstvo", kw:[["voli","volia","volime"],["primator"],["starost"]]}
+     ]},
+   { name:"Deľba moci", kw:[["delb","rozdelen","zlozk"]],
+     learn:`
+      <p>Štátna moc na Slovensku je rozdelená na tri zložky. Hovorí sa tomu <b>horizontálna deľba moci</b>.</p>
+      <table class="tbl"><tr><th>zložka</th><th>čo robí</th><th>kto to je</th></tr>
+       <tr><td>Legislatíva</td><td>zákonodarná moc</td><td><b>NR SR</b> (parlament), referendum</td></tr>
+       <tr><td>Exekutíva</td><td>výkonná moc</td><td><b>prezident + vláda SR</b></td></tr>
+       <tr><td>Justícia</td><td>súdna moc</td><td><b>Ústavný a Najvyšší súd SR</b></td></tr></table>
+      <div class="easy"><span class="nl">Prečo deliť moc</span>Aby nikto nemal všetku moc naraz: jeden zákony píše, druhý podľa nich vládne, tretí kontroluje, či sa dodržiavajú.</div>
+      <div class="extra"><span class="nl">Odkiaľ to je</span>Táto tabuľka je zo staršej strany tvojho zošita (pri téme štátna moc), ale do politického systému SR patrí. Je to dobrý úvod odpovede.</div>`,
+     facts:[
+      {t:"Horizontálna deľba moci na 3 zložky: legislatíva, exekutíva, justícia", kw:[["legislat","zakonodar"],["exekut","vykonn"],["justic","sudn"]]}
+     ]},
+   { name:"Legislatíva: NR SR a referendum", kw:[["legislat","zakonodar","nr sr","narodn","nrsr"]],
+     learn:`
+      <p><b>Legislatíva</b> = <b>1. NR SR</b> (Národná rada SR) a <b>2. referendum</b>.</p>
+      <p><b>NR SR</b>:</p>
+      <ul><li><b>150 poslancov</b></li>
+          <li>volí sa na <b>4 roky</b></li>
+          <li><b>5 % kvórum</b> na získanie mandátu (strana musí mať aspoň 5 % hlasov, aby sa dostala do parlamentu)</li>
+          <li><b>schvaľuje zákony</b></li></ul>
+      <table class="tbl"><tr><th>väčšina</th><th>koľko hlasov</th></tr>
+       <tr><td>ústavná väčšina</td><td><b>90</b> poslancov</td></tr>
+       <tr><td>kvalifikovaná väčšina</td><td><b>76</b> poslancov</td></tr>
+       <tr><td>jednoduchá väčšina</td><td><b>väčšina z prítomných</b> poslancov</td></tr></table>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>90 = 3/5 zo 150, treba ich na zmenu ústavy. 76 = viac ako polovica zo všetkých 150. Jednoduchá väčšina = stačí viac ako polovica z tých, čo práve sedia v sále.</div>
+      <p><b>Referendum</b> = <b>ľudové hlasovanie</b>:</p>
+      <ul><li>môže hlasovať <b>cca 4 milióny</b> ľudí (oprávnení voliči)</li>
+          <li>otázka musí byť tvorená na <b>áno / nie</b></li>
+          <li><b>platné</b> je, keď príde <b>aspoň 1/2 všetkých</b> oprávnených voličov</li>
+          <li><b>zákaz referenda o daniach a ľudských právach</b></li></ul>`,
+     facts:[
+      {t:"Legislatíva = NR SR a referendum", kw:[["referend"]]},
+      {t:"NR SR má 150 poslancov", kw:[["150"]]},
+      {t:"NR SR sa volí na 4 roky", kw:[["4 rok","styri rok","4rok","4 roc","4-roc","4-rok"]]},
+      {t:"5 % kvórum na získanie mandátu", kw:[["5 perc","5perc","pat perc","5-perc"]]},
+      {t:"NR SR schvaľuje zákony", kw:[["schval","prijima","tvori","vytvara","pise"],["zakon"]]},
+      {t:"Ústavná väčšina: 90 poslancov", kw:[["90"]]},
+      {t:"Kvalifikovaná väčšina: 76 poslancov", kw:[["76"]]},
+      {t:"Jednoduchá väčšina: väčšina z prítomných", kw:[["pritomn"]]},
+      {t:"Referendum = ľudové hlasovanie", kw:[["referend"],["hlasov"]]},
+      {t:"Referendum: cca 4 milióny voličov", kw:[["4 mil","styri mil","4mil","4 000 000","4000000"]]},
+      {t:"Otázka musí byť na áno / nie", kw:[["ano"]]},
+      {t:"Platné, keď príde aspoň polovica všetkých voličov", kw:[["polovic","1/2","50 perc","nadpolov"]]},
+      {t:"Nesmie byť o daniach a ľudských právach", kw:[["dan"]]}
+     ]},
+   { name:"Exekutíva: prezident a vláda", kw:[["exekut","vykonn","prezident"]],
+     learn:`
+      <p><b>Exekutíva</b> = <b>prezident</b> a <b>vláda</b>.</p>
+      <p><b>Prezident</b>:</p>
+      <ul><li><b>hlava štátu</b></li>
+          <li><b>vrchný veliteľ ozbrojených síl</b></li>
+          <li><b>menuje vládu SR</b></li>
+          <li>má <b>obmedzené právo veta</b> (môže vrátiť zákon do NR SR)</li>
+          <li><b>menuje sudcov</b></li>
+          <li><b>menuje generálneho prokurátora</b></li>
+          <li>volený na <b>5 rokov</b></li>
+          <li>môže byť <b>iba 2× po sebe</b></li></ul>
+      <p><b>Vláda SR</b>:</p>
+      <ul><li><b>kolektívny orgán</b></li>
+          <li><b>zbor ministrov</b></li>
+          <li><b>na čele predseda vlády</b> = premiér = prvý minister (v Nemecku a Rakúsku sa volá <b>kancelár</b>)</li>
+          <li>na <b>4 roky</b></li>
+          <li>keď <b>NR SR vysloví nedôveru ministrovi</b>, <b>prezident ho musí odvolať</b></li></ul>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Prezident je „tvár“ štátu a vymenúva dôležitých ľudí. Vláda (premiér a ministri) robí každodennú prácu: riadi ministerstvá, školstvo, zdravotníctvo, financie. Vládu ľudia nevolia priamo, vzíde z volieb do NR SR.</div>`,
+     facts:[
+      {t:"Exekutíva = prezident a vláda", kw:[["prezident"],["vlad"]]},
+      {t:"Prezident je hlava štátu", kw:[["hlav"]]},
+      {t:"Prezident je vrchný veliteľ ozbrojených síl", kw:[["velitel","ozbrojen","armad"]]},
+      {t:"Prezident menuje vládu", kw:[["menuj","vymenuv","vymenuj"],["vlad"]]},
+      {t:"Prezident má obmedzené právo veta", kw:[["vet"]]},
+      {t:"Prezident menuje sudcov", kw:[["sudc"]]},
+      {t:"Prezident menuje generálneho prokurátora", kw:[["prokurator"]]},
+      {t:"Prezident je volený na 5 rokov", kw:[["5 rok","pat rok","5rok","5-rok","5 roc","5-roc"]]},
+      {t:"Prezident môže byť najviac 2× po sebe", kw:[["2x","2 x","dvakrat","2-krat","2 krat","2krat","dve obdob","2 obdob","po sebe"]]},
+      {t:"Vláda je kolektívny orgán", kw:[["kolektiv"]]},
+      {t:"Vláda je zbor ministrov", kw:[["minist"]]},
+      {t:"Na čele vlády je predseda vlády (premiér)", kw:[["predsed","premier","prvy minister"]]},
+      {t:"V Nemecku a Rakúsku sa predseda vlády volá kancelár", kw:[["kancelar"]]},
+      {t:"Keď NR SR vysloví ministrovi nedôveru, prezident ho musí odvolať", kw:[["nedover"]]}
+     ]},
+   { name:"Justícia: súdy", kw:[["justic","sudn","sud"]],
+     learn:`
+      <p><b>Justícia</b> = súdna moc = <b>súdy</b>: <b>Ústavný súd SR</b> a <b>Najvyšší súd SR</b>.</p>
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Ústavný súd kontroluje, či zákony nie sú v rozpore s ústavou. Najvyšší súd je najvyšší „obyčajný“ súd. Sudcov menuje prezident.</div>`,
+     facts:[
+      {t:"Justícia: Ústavný súd a Najvyšší súd SR", kw:[["ustavn"],["najvyss"]]}
+     ]}
+  ],
+  model:`
+   <h3>Politický systém SR</h3>
+   <h3>1. Samospráva</h3>
+   <p>Pri samospráve je <b>zdrojom moci občania</b> a samospráva je <b>volená</b>. Na Slovensku je asi <b>2 900 miest a obcí</b>. <b>Bratislava</b> má <b>primátora a mestské zastupiteľstvo</b> (ako parlament mesta) a <b>17 mestských častí</b>, kde je <b>starosta a miestne zastupiteľstvo</b>. Občania volia primátora, svojho starostu, mestské aj miestne zastupiteľstvo.</p>
+   <h3>2. Deľba moci</h3>
+   <p>Štátna moc je rozdelená na tri zložky (horizontálna deľba moci): <b>legislatíva</b> (NR SR), <b>exekutíva</b> (prezident a vláda SR) a <b>justícia</b> (Ústavný a Najvyšší súd SR).</p>
+   <h3>3. Legislatíva</h3>
+   <p>Legislatívu tvorí <b>NR SR</b> a <b>referendum</b>. NR SR má <b>150 poslancov</b>, volí sa na <b>4 roky</b> a na získanie mandátu treba <b>5 % kvórum</b>. NR SR <b>schvaľuje zákony</b>. <b>Ústavná väčšina</b> je 90 poslancov, <b>kvalifikovaná</b> 76 poslancov a <b>jednoduchá väčšina</b> je väčšina z prítomných.</p>
+   <p><b>Referendum</b> je ľudové hlasovanie, môže hlasovať asi 4 milióny ľudí. Otázka musí byť na <b>áno/nie</b>. Referendum je <b>platné</b>, keď príde aspoň <b>polovica</b> všetkých oprávnených voličov. Referendum <b>nesmie byť o daniach a ľudských právach</b>.</p>
+   <h3>4. Exekutíva</h3>
+   <p>Exekutívu tvorí <b>prezident</b> a <b>vláda</b>. Prezident je <b>hlava štátu</b> a <b>vrchný veliteľ ozbrojených síl</b>. <b>Menuje vládu SR</b>, <b>sudcov</b> a <b>generálneho prokurátora</b> a má <b>obmedzené právo veta</b>. Volí sa na <b>5 rokov</b> a môže byť <b>iba 2× po sebe</b>.</p>
+   <p><b>Vláda SR</b> je <b>kolektívny orgán</b>, <b>zbor ministrov</b>, na čele ktorého je <b>predseda vlády</b> (premiér, prvý minister; v Nemecku a Rakúsku kancelár). Vláda je na 4 roky. Keď NR SR vysloví ministrovi <b>nedôveru</b>, prezident ho musí <b>odvolať</b>.</p>
+   <h3>5. Justícia</h3>
+   <p>Súdnu moc majú súdy, najmä <b>Ústavný súd SR</b> a <b>Najvyšší súd SR</b>.</p>`
+}
+];
+
+/* ======================= LOGIKA ======================= */
+const $app = document.getElementById("app");
+const LS = "pisomka_obn_v1";
+let store = {}; try{ store = JSON.parse(localStorage.getItem(LS)||"{}"); }catch(e){}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){} }
+
+function norm(s){
+  return (" "+s+" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/×/g,"x").replace(/½/g," 1/2 ").replace(/%/g," perc").replace(/\s+/g," ");
+}
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function has(text, stem){ return new RegExp("(^|[^a-z0-9])"+esc(norm(stem).trim())).test(text); }
+function hitKw(text, kw){ return kw.every(g => g.some(s => has(text, s))); }
+
+let T = null; // aktualna tema
+function topicBy(id){ return TOPICS.find(t=>t.id===id); }
+function setTheme(t){ document.body.className = t ? (t.id==="B"?"tB":"") : ""; }
+function backBtn(label, fn){ return `<button class="back noprint" onclick="${fn}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>${label}</button>`; }
+function allFacts(t){ const r=[]; t.sections.forEach((s,si)=>s.facts.forEach((f,fi)=>r.push({...f, si, key:si+"_"+fi}))); return r; }
+function best(t){ return (store[t.id]&&store[t.id].best)||0; }
+
+function home(){
+  T=null; setTheme(null); scrollTo(0,0);
+  $app.innerHTML = `
+   <div><p class="label">Občianska výchova · politológia</p><h1>Písomka: napíš všetko, čo vieš</h1></div>
+   <p class="muted">Na písomke dostaneš len názov témy (skupina A alebo B) a čistý papier. Tu si nacvičíš kostru, aby si vedel, v akom poradí písať a nič nevynechal.</p>
+   ${TOPICS.map(t=>`
+    <button class="card tcard ${t.cls}" onclick="openTopic('${t.id}')">
+      <div class="tbadge">${t.id==="A"?"1":"2"}</div>
+      <div class="tb"><div class="tt">${t.title}</div><div class="ts">${t.sub}</div>
+      <div class="sbar"><span style="width:${best(t)}%"></span></div>
+      <div class="ts">Najlepšie „Napíš všetko“: <b>${best(t)} %</b></div></div>
+    </button>`).join("")}
+   <div class="card">
+    <h2>Plán na dnes</h2>
+    <ol class="plan">
+     <li><b>Téma 1 → Uč sa.</b> Prečítaj si kostru a učivo (15 min).</li>
+     <li><b>Kostra spamäti</b>, kým ti nevyjdú všetky hlavné časti.</li>
+     <li><b>Po častiach</b>: ku každej časti napíš všetko, čo vieš. Na chýbajúce sa pozri a skús znova.</li>
+     <li>To isté pre <b>tému 2</b>.</li>
+     <li><b>Napíš všetko</b> pre obe témy, ideálne <b>rukou na papier</b> (potom si to v appke odškrtáš). Cieľ: aspoň 85 %.</li>
+     <li><b>Pred spaním</b>: napíš len obe kostry a skratky (ASK, DAD, LEJ…) na papier, 5 minút.</li>
+     <li><b>Ráno</b>: ešte raz „Napíš všetko“ z oboch tém, alebo aspoň prečítaj vzorové odpovede.</li>
+    </ol>
+   </div>
+   <div class="card">
+    <h2>Na písomke</h2>
+    <ol class="plan">
+     <li>Najprv si do rohu papiera napíš <b>skratky</b> (3 otázky, PP, ASK, UZ-FKÚ, DAD alebo L-E-J a čísla).</li>
+     <li>Potom píš <b>po častiach s nadpismi</b> (1., 2., 3.…), presne v poradí kostry.</li>
+     <li>Ku každému pojmu <b>krátka definícia</b>: „Republika – hlava štátu je volená.“</li>
+     <li>Na konci si prejdi skratky a odškrtni, či máš všetko.</li>
+    </ol>
+   </div>
+   <p class="foot">Učivo je presne z tvojho zošita. Veci navyše sú v sivých prerušovaných rámčekoch. Oba názvy tém som odhadol podľa zošita.</p>`;
+}
+
+function openTopic(id){
+  T = topicBy(id); setTheme(T); scrollTo(0,0);
+  $app.innerHTML = `
+   ${backBtn("Domov","home()")}
+   <div><span class="pill">Téma ${id==="A"?"1":"2"}</span><h1 style="margin-top:8px">${T.title}</h1><p class="muted" style="margin-top:4px">${T.sub}</p></div>
+   <div class="card acc"><h2>Skratky do rohu papiera</h2><div class="mn">${T.mnem}</div></div>
+   <div class="card"><h2>Kostra</h2><div class="tree">${T.tree}</div></div>
+   <button class="btn" onclick="learn()">1 · Uč sa (učivo po častiach)</button>
+   <button class="btn" onclick="skel()">2 · Kostra spamäti</button>
+   <button class="btn" onclick="part(0)">3 · Po častiach</button>
+   <button class="btn" onclick="full()">4 · Napíš všetko (ako na písomke)</button>
+   <div class="row2"><button class="btn soft" onclick="paper()">Písal som na papier</button><button class="btn soft" onclick="model()">Vzorová odpoveď</button></div>`;
+}
+
+function learn(){
+  scrollTo(0,0);
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}<h1>${T.title}: učivo</h1>
+   <p class="muted">Žlto zvýraznené = píš na písomku.</p>
+   ${T.sections.map((s,i)=>`<div class="card"><div class="sechead"><div class="secn">${i+1}</div><h2>${s.name}</h2></div><div class="lc">${s.learn}</div></div>`).join("")}
+   <button class="btn" onclick="skel()">Ďalej: kostra spamäti</button>`;
+}
+
+/* --- kostra spamati --- */
+function skel(){
+  scrollTo(0,0);
+  const n = T.sections.length;
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}<h1>Kostra spamäti</h1>
+   <p class="muted">Napíš <b>${n}</b> hlavných častí témy „${T.title}“. Poradie zatiaľ nevadí.</p>
+   <div class="card">${Array.from({length:n},(_,i)=>`<div class="inrow"><span class="ix">${i+1}</span><input class="txtin" id="sk${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join("")}</div>
+   <div id="skres"></div>
+   <button class="btn" id="skbtn" onclick="skelCheck()">Skontrolovať</button>`;
+  document.getElementById("sk0").focus();
+}
+function skelCheck(){
+  const n=T.sections.length, used=new Set(); let ok=0;
+  for(let i=0;i<n;i++){
+    const el=document.getElementById("sk"+i), v=norm(el.value);
+    let m=-1; T.sections.forEach((s,si)=>{ if(m<0 && !used.has(si) && v.trim() && hitKw(v,s.kw)) m=si; });
+    if(m>=0){used.add(m); ok++; el.className="txtin okin";} else el.className="txtin badin";
+  }
+  const miss=T.sections.filter((s,si)=>!used.has(si)).map(s=>s.name);
+  document.getElementById("skres").innerHTML = `<div class="card" style="background:${ok===n?"var(--ok-soft)":"var(--bad-soft)"}">
+    <h3>${ok} z ${n}</h3>${miss.length?`<p>Chýba: <b>${miss.join(", ")}</b></p>`:`<p>Super, kostru vieš.</p>`}
+    <p class="small muted">Správne poradie: ${T.sections.map((s,i)=>(i+1)+". "+s.name).join(" · ")}</p></div>`;
+  document.getElementById("skbtn").outerHTML = ok===n
+    ? `<div class="row2"><button class="btn soft" onclick="skel()">Ešte raz</button><button class="btn" onclick="part(0)">Ďalej: po častiach</button></div>`
+    : `<button class="btn" onclick="skel()">Skúsiť znova</button>`;
+}
+
+/* --- pisanie: po castiach / cele --- */
+let W = null; // {mode, si, facts, man:{}}
+function part(si){
+  scrollTo(0,0);
+  const s=T.sections[si];
+  W={mode:"part", si, facts:s.facts.map((f,fi)=>({...f,si,key:si+"_"+fi})), man:{}};
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}
+   <p class="label">Po častiach · ${si+1} / ${T.sections.length}</p><h1>${s.name}</h1>
+   <p class="muted">Napíš všetko, čo k tejto časti vieš. Píš normálne vetami alebo v bodoch.</p>
+   <textarea class="txtin" id="wr" placeholder="Píš sem…" spellcheck="false" style="min-height:220px"></textarea>
+   <div id="res"></div>
+   <div id="wbtn"><button class="btn" onclick="evalW()">Vyhodnotiť</button></div>`;
+  document.getElementById("wr").focus();
+}
+function full(){
+  scrollTo(0,0);
+  W={mode:"full", facts:allFacts(T), man:{}};
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}
+   <p class="label">Ako na písomke</p><h1>${T.title}</h1>
+   <p class="muted">Máš len názov témy. Napíš všetko, čo o nej vieš. Začni skratkami, potom píš po častiach.</p>
+   <textarea class="txtin" id="wr" placeholder="Píš sem…" spellcheck="false" style="min-height:420px"></textarea>
+   <div id="res"></div>
+   <div id="wbtn"><button class="btn" onclick="evalW()">Vyhodnotiť</button></div>`;
+  document.getElementById("wr").focus();
+}
+function paper(){
+  scrollTo(0,0);
+  W={mode:"paper", facts:allFacts(T), man:{}, auto:{}};
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}
+   <p class="label">Písal som na papier</p><h1>${T.title}</h1>
+   <p class="muted">Prejdi zoznam a ťukni na každú vec, ktorú máš na papieri.</p>
+   <div id="res"></div>`;
+  W.auto={}; renderRes();
+}
+function evalW(){
+  const txt = norm(document.getElementById("wr").value);
+  W.auto={}; W.facts.forEach(f=>{ W.auto[f.key]=hitKw(txt,f.kw); });
+  document.getElementById("wr").readOnly=true;
+  renderRes();
+  const nxt = W.mode==="part" && W.si+1<T.sections.length;
+  document.getElementById("wbtn").innerHTML = `<div class="row2">
+    <button class="btn soft" onclick="${W.mode==="part"?`part(${W.si})`:"full()"}">Skúsiť znova</button>
+    ${W.mode==="part" ? (nxt?`<button class="btn" onclick="part(${W.si+1})">Ďalšia časť</button>`:`<button class="btn" onclick="full()">Teraz celé naraz</button>`)
+                      : `<button class="btn" onclick="openTopic('${T.id}')">Hotovo</button>`}</div>`;
+  document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function isOn(f){ return W.man[f.key]!==undefined ? W.man[f.key] : !!W.auto[f.key]; }
+function tog(k){ const f=W.facts.find(x=>x.key===k); W.man[k]=!isOn(f); renderRes(); }
+function renderRes(){
+  const tot=W.facts.length, ok=W.facts.filter(isOn).length, pct=Math.round(ok/tot*100);
+  if(W.mode!=="part"){ store[T.id]=store[T.id]||{}; if(pct>(store[T.id].best||0)){store[T.id].best=pct; save();} }
+  let html = `<div class="card"><div class="grade">${pct} %</div><p class="center muted" style="text-align:center">${ok} z ${tot} vecí z poznámok</p>
+   <p class="small muted">${W.mode==="paper"?"Ťukaj na veci, ktoré máš.":"Zelené som našiel v tvojom texte. Ak si niečo napísal inými slovami a je to červené, ťukni naň."}</p>`;
+  T.sections.forEach((s,si)=>{
+    const fs=W.facts.filter(f=>f.si===si); if(!fs.length) return;
+    if(W.mode!=="part") html+=`<div class="gh">${si+1}. ${s.name} · ${fs.filter(isOn).length}/${fs.length}</div>`;
+    fs.forEach(f=>{ const on=isOn(f), man=W.man[f.key]!==undefined;
+      html+=`<button class="fact ${on?"on":"off"} ${man?"man":""}" onclick="tog('${f.key}')"><span class="ic">${on?"✓":"✗"}</span><span>${f.t}</span></button>`; });
+  });
+  html+=`</div>`;
+  const missSec=[...new Set(W.facts.filter(f=>!isOn(f)).map(f=>f.si))];
+  if(missSec.length && W.mode!=="paper") html+=`<div class="tipbox"><span class="nl">Zopakuj si</span>${missSec.map(si=>`<button class="linkbtn" style="color:var(--tip-ink);margin-right:12px" onclick="peek(${si})">${T.sections[si].name}</button>`).join("")}</div><div id="peek"></div>`;
+  document.getElementById("res").innerHTML=html;
+}
+function peek(si){ const s=T.sections[si]; document.getElementById("peek").innerHTML=`<div class="card"><div class="sechead"><div class="secn">${si+1}</div><h2>${s.name}</h2></div><div class="lc">${s.learn}</div></div>`; document.getElementById("peek").scrollIntoView({behavior:"smooth"}); }
+
+function model(){
+  scrollTo(0,0);
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}<h1>Vzorová odpoveď</h1>
+   <p class="muted">Takto by mohla vyzerať odpoveď na plný počet. Je napísaná tvojimi slovami zo zošita.</p>
+   <div class="card lc">${T.model}</div>
+   <button class="btn soft noprint" onclick="print()">Vytlačiť</button>`;
+}
+home();
+</script>
+</body>
+</html>
