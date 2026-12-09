@@ -58,6 +58,14 @@
   .sechead{display:flex;align-items:center;gap:10px;}
   .secn{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tc);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
   .easy{background:var(--easy);border:1px solid var(--easy-line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;}
+  .dg{position:relative;width:100%;max-width:620px;margin:10px auto;aspect-ratio:600/400;background:#fff;border-radius:12px;border:1px solid var(--line);}
+  .dg svg{position:absolute;inset:0;width:100%;height:100%;}
+  .dg .bx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--tc);border-radius:8px;background:#fff;font-weight:800;font-size:clamp(10px,2.6vw,16px);color:var(--ink);padding:0 2px;line-height:1.1;}
+  .dg .bx.num{border-radius:999px;font-size:clamp(10px,2.4vw,15px);}
+  .dg input.bx{font-family:inherit;outline:none;width:auto;min-width:0;}
+  .dg input.bx:focus{box-shadow:0 0 0 3px var(--tsoft);}
+  .dg input.bx.okin{border-color:var(--ok);background:var(--ok-soft);} .dg input.bx.badin{border-color:var(--bad);background:var(--bad-soft);}
+  .dg .lb{position:absolute;font-size:clamp(9px,2vw,13px);color:var(--muted,#667);font-weight:600;transform:translateX(-50%);white-space:nowrap;}
   .tipbox{background:var(--tip);border:1px solid var(--tip-line);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;}
   .nl{display:block;font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px;}
   .easy .nl{color:var(--easy-ink);} .tipbox .nl{color:var(--tip-ink);}
@@ -270,7 +278,8 @@ const TOPICS = [
       <p><b>Občania volia</b>: <b>primátora</b> (teraz Matúš Vallo), <b>svojho starostu</b>, <b>mestské zastupiteľstvo</b> a <b>miestne zastupiteľstvo</b>, a za kraj aj <b>župana a župné zastupiteľstvo</b>. Ľudia, ktorých volíme, sú <b>kandidáti</b>.</p>
       <div class="tipbox"><span class="nl">Kto koho volí (nákres od Lucie a Juraja)</span>
        <b>Občania</b> priamo volia: <b>obce</b> a <b>kraje</b> (samospráva), <b>NR SR</b> (150 poslancov, na 4 roky) a <b>prezidenta</b> (na 5 rokov).<br>
-       <b>Vládu</b> občania nevolia: <b>NR SR → vláda ← prezident</b> (prezident ju menuje, NR SR ju musí podporiť).</div>
+       <b>Vládu</b> občania nevolia: <b>NR SR → vláda ← prezident</b> (prezident ju menuje, NR SR ju musí podporiť).
+       <div class="dg-slot"></div>Tento nákres treba vedieť nakresliť. Precvič si ho v teste <b>„Nákres spamäti“</b>.</div>
       <div class="easy"><span class="nl">Jednoducho povedané</span>Samospráva = obec alebo mesto si o svojich veciach (cesty, škôlky, smeti) rozhoduje samo. O tom, kto rozhoduje, rozhodnú obyvatelia vo voľbách. Primátor je „šéf“ celého mesta, starosta je „šéf“ jednej mestskej časti (napr. Petržalky).</div>`,
      facts:[
       {t:"Samospráva: zdrojom moci sú občania", kw:[["samosprav"],["obcan","obyvatel","ludi"]]},
@@ -459,9 +468,10 @@ function openTopic(id){
    ${backBtn("Domov","home()")}
    <div><span class="pill">Téma ${id==="A"?"1":"2"}</span><h1 style="margin-top:8px">${T.title}</h1><p class="muted" style="margin-top:4px">${T.sub}</p></div>
    <div class="card acc"><h2>Skratky do rohu papiera</h2><div class="mn">${T.mnem}</div></div>
-   <div class="card"><h2>Kostra</h2><div class="tree">${T.tree}</div></div>
+   <div class="card"><h2>Kostra</h2><div class="tree">${T.tree}</div>${T.id==="B"?`<h3 style="margin-top:14px">Nákres: kto koho volí</h3>${diagram(false)}`:""}</div>
    <button class="btn" onclick="learn()">1 · Uč sa (učivo po častiach)</button>
    <button class="btn" onclick="skel()">2 · Kostra spamäti</button>
+   ${T.id==="B"?`<button class="btn" onclick="nakres()">Nákres spamäti (kto koho volí)</button>`:""}
    <button class="btn" onclick="part(0)">3 · Po častiach</button>
    <button class="btn" onclick="full()">4 · Napíš všetko (ako na písomke)</button>
    <div class="row2"><button class="btn soft" onclick="paper()">Písal som na papier</button><button class="btn soft" onclick="model()">Vzorová odpoveď</button></div>`;
@@ -473,6 +483,7 @@ function learn(){
    <p class="muted">Žlto zvýraznené = píš na písomku.</p>
    ${T.sections.map((s,i)=>`<div class="card"><div class="sechead"><div class="secn">${i+1}</div><h2>${s.name}</h2></div><div class="lc">${s.learn}</div></div>`).join("")}
    <button class="btn" onclick="skel()">Ďalej: kostra spamäti</button>`;
+  fillDiagrams();
 }
 
 /* --- kostra spamati --- */
@@ -544,7 +555,7 @@ function evalW(){
   const nxt = W.mode==="part" && W.si+1<T.sections.length;
   document.getElementById("wbtn").innerHTML = `<div class="row2">
     <button class="btn soft" onclick="${W.mode==="part"?`part(${W.si})`:"full()"}">Skúsiť znova</button>
-    ${W.mode==="part" ? (nxt?`<button class="btn" onclick="part(${W.si+1})">Ďalšia časť</button>`:`<button class="btn" onclick="full()">Teraz celé naraz</button>`)
+    ${W.mode==="part" ? (T.id==="B"&&W.si===0?`<button class="btn" onclick="nakres('part')">Ďalej: nákres</button>`:nxt?`<button class="btn" onclick="part(${W.si+1})">Ďalšia časť</button>`:`<button class="btn" onclick="full()">Teraz celé naraz</button>`)
                       : `<button class="btn" onclick="openTopic('${T.id}')">Hotovo</button>`}</div>`;
   document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -566,13 +577,73 @@ function renderRes(){
   if(missSec.length && W.mode!=="paper") html+=`<div class="tipbox"><span class="nl">Zopakuj si</span>${missSec.map(si=>`<button class="linkbtn" style="color:var(--tip-ink);margin-right:12px" onclick="peek(${si})">${T.sections[si].name}</button>`).join("")}</div><div id="peek"></div>`;
   document.getElementById("res").innerHTML=html;
 }
-function peek(si){ const s=T.sections[si]; document.getElementById("peek").innerHTML=`<div class="card"><div class="sechead"><div class="secn">${si+1}</div><h2>${s.name}</h2></div><div class="lc">${s.learn}</div></div>`; document.getElementById("peek").scrollIntoView({behavior:"smooth"}); }
+function peek(si){ const s=T.sections[si]; document.getElementById("peek").innerHTML=`<div class="card"><div class="sechead"><div class="secn">${si+1}</div><h2>${s.name}</h2></div><div class="lc">${s.learn}</div></div>`; fillDiagrams(); document.getElementById("peek").scrollIntoView({behavior:"smooth"}); }
+
+/* --- nakres: kto koho voli (len tema B) --- */
+const DG = [ // x,y,w,h v suradniciach 600x400
+  {k:"nr",   x:20, y:40, w:150,h:44, a:"NR SR",    ok:v=>/(^| )(nr|parlament|narodn)/.test(v)},
+  {k:"vlada",x:225,y:40, w:150,h:44, a:"VLÁDA SR", ok:v=>/vlad/.test(v)},
+  {k:"prez", x:430,y:40, w:150,h:44, a:"PREZIDENT",ok:v=>/prezid/.test(v)},
+  {k:"kraje",x:225,y:150,w:150,h:40, a:"KRAJE",    ok:v=>/kraj|zup|vuc/.test(v)},
+  {k:"obce", x:225,y:200,w:150,h:40, a:"OBCE",     ok:v=>/(obc|obec|mest|starost)/.test(v)&&!/obcan/.test(v)},
+  {k:"obc",  x:200,y:320,w:200,h:46, a:"OBČANIA",  ok:v=>/obcan|ludia|volic/.test(v)},
+  {k:"n150", x:92, y:96, w:58, h:34, a:"150", num:1, ok:v=>v.replace(/\D/g,"")==="150"},
+  {k:"n76",  x:156,y:96, w:48, h:34, a:"76",  num:1, ok:v=>v.replace(/\D/g,"")==="76"},
+  {k:"n4",   x:52, y:212,w:42, h:34, a:"4",   num:1, ok:v=>v.replace(/\D/g,"")==="4"},
+  {k:"n5",   x:506,y:212,w:42, h:34, a:"5",   num:1, ok:v=>v.replace(/\D/g,"")==="5"},
+];
+const DGLB = [["parlament",95,30],["ministri",300,30],["poslancov",121,146],["väčšina",180,146],["roky",116,240],["rokov",478,240]];
+function diagram(quiz){
+  const P=(v,t)=>(v/t*100).toFixed(2)+"%";
+  const svg=`<svg viewBox="0 0 600 400" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+   <g fill="none" stroke="#333" stroke-width="2.2" marker-end="url(#ah)">
+    <path d="M172,62 H221"/><path d="M428,62 H379"/>
+    <path d="M200,343 H73 V88"/><path d="M400,343 H527 V88"/>
+    <path d="M270,318 V244"/><path d="M330,318 V244"/>
+    <path d="M214,320 V170 H221"/><path d="M386,320 V170 H379"/></g></svg>`;
+  const lbs=DGLB.map(([t,x,y])=>`<span class="lb" style="left:${P(x,600)};top:${P(y-10,400)}">${t}</span>`).join("");
+  const bx=DG.map(d=>{ const st=`left:${P(d.x,600)};top:${P(d.y,400)};width:${P(d.w,600)};height:${P(d.h,400)}`;
+    return quiz ? `<input class="bx ${d.num?"num":""}" id="dg_${d.k}" style="${st}" autocomplete="off" spellcheck="false" placeholder="?">`
+                : `<div class="bx ${d.num?"num":""}" style="${st}">${d.a}</div>`; }).join("");
+  return `<div class="dg">${svg}${lbs}${bx}</div>`;
+}
+function fillDiagrams(){ document.querySelectorAll(".dg-slot").forEach(e=>e.innerHTML=diagram(false)); }
+const DG_STEPS = `<ol class="plan">
+  <li>Hore tri škatule: <b>NR SR → VLÁDA SR ← PREZIDENT</b> (šípky idú do stredu, k vláde).</li>
+  <li>Dole do stredu <b>OBČANIA</b>.</li>
+  <li>Šípka doľava hore do NR SR: <b>4</b> roky, <b>150</b> poslancov, väčšina <b>76</b>.</li>
+  <li>Šípka doprava hore k prezidentovi: <b>5</b> rokov.</li>
+  <li>Šípky rovno hore do <b>OBCE</b> a <b>KRAJE</b> (samospráva).</li>
+  <li>Do vlády od občanov <b>nič</b>: vládu nevolíme, menuje ju prezident a NR SR jej dáva dôveru.</li></ol>`;
+function nakres(from){
+  scrollTo(0,0);
+  W={mode:"nakres", from};
+  $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}
+   <p class="label">${from==="part"?`Po častiach · nákres k časti 1`:"Nákres spamäti"}</p><h1>Kto koho volí</h1>
+   <p class="muted">Najprv si nákres nakresli rukou na papier. Potom doplň prázdne políčka (stačí aj skratka, napr. „NR“).</p>
+   <div class="card">${diagram(true)}
+    <div class="inrow" style="margin-top:10px"><span class="small" style="flex:0 0 auto;font-weight:700">Koho občania nevolia?</span><input class="txtin" id="dg_nev" autocomplete="off" spellcheck="false"></div></div>
+   <div id="res"></div>
+   <div id="wbtn"><button class="btn" onclick="nakresCheck()">Skontrolovať</button></div>`;
+}
+function nakresCheck(){
+  let ok=0;
+  DG.forEach(d=>{ const el=document.getElementById("dg_"+d.k), good=d.ok(norm(el.value).trim()); if(good) ok++; el.classList.remove("okin","badin"); el.classList.add(good?"okin":"badin"); });
+  const nev=document.getElementById("dg_nev"), ng=/vlad/.test(norm(nev.value)); if(ng) ok++; nev.className="txtin "+(ng?"okin":"badin");
+  const tot=DG.length+1;
+  document.getElementById("res").innerHTML=`<div class="card" style="background:${ok===tot?"var(--ok-soft)":"var(--bad-soft)"}"><h3>${ok} z ${tot}</h3>
+    ${ok===tot?"<p>Super, nákres vieš.</p>":"<p>Pozri sa na správny nákres a skús znova.</p>"}</div>
+    <div class="card"><h2>Správny nákres</h2>${diagram(false)}<h3 style="margin-top:12px">Ako ho nakresliť</h3>${DG_STEPS}</div>`;
+  const nextBtn = W.from==="part" ? `<button class="btn" onclick="part(1)">Ďalšia časť</button>` : `<button class="btn" onclick="openTopic('${T.id}')">Hotovo</button>`;
+  document.getElementById("wbtn").innerHTML=`<div class="row2"><button class="btn soft" onclick="nakres('${W.from||""}')">Skúsiť znova</button>${nextBtn}</div>`;
+  document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 function model(){
   scrollTo(0,0);
   $app.innerHTML = `${backBtn(T.title,`openTopic('${T.id}')`)}<h1>Vzorová odpoveď</h1>
    <p class="muted">Takto by mohla vyzerať odpoveď na plný počet. Je napísaná tvojimi slovami zo zošita.</p>
-   <div class="card lc">${T.model}</div>
+   <div class="card lc">${T.model}${T.id==="B"?`<h3 style="margin-top:14px">Nákres</h3>${diagram(false)}`:""}</div>
    <button class="btn soft noprint" onclick="print()">Vytlačiť</button>`;
 }
 home();
