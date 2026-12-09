@@ -247,14 +247,14 @@ const TOPICS = [
   tree:`<ul>
    <li><span class="n0">Politický systém SR</span><ul>
     <li><span class="n1">1. Samospráva</span> <span class="d">– zdroj moci občania, volená, ~2 900 miest a obcí</span><ul>
-      <li>Bratislava: primátor + mestské zastupiteľstvo</li><li>17 mestských častí: starosta + miestne zastupiteľstvo</li><li>občania volia všetky štyri</li></ul></li>
+      <li>Bratislava = 2 stupne: primátor + mestské zastupiteľstvo</li><li>17 mestských častí: starosta + miestne zastupiteľstvo</li><li>zastupiteľstvo kontroluje primátora/starostu</li><li>kraj: župan + župné zastupiteľstvo</li><li>volíme kandidátov</li></ul></li>
     <li><span class="n1">2. Deľba moci (horizontálna)</span> <span class="d">– L, E, J</span></li>
     <li><span class="n1">3. Legislatíva</span><ul>
-      <li>NR SR <span class="d">– 150 poslancov, 4 roky, 5 %, schvaľuje zákony, väčšiny 90/76/prítomní</span></li>
-      <li>Referendum <span class="d">– ľudové hlasovanie, áno/nie, ½, nie dane ani práva</span></li></ul></li>
+      <li>NR SR <span class="d">– 150 poslancov, 4 roky, 5 %, schvaľuje zákony + odvoláva vládu, väčšiny 90/76/prítomní</span></li>
+      <li>Referendum <span class="d">– ľudové hlasovanie, od 18 r., áno/nie, ½, nie dane ani práva</span></li></ul></li>
     <li><span class="n1">4. Exekutíva</span><ul>
-      <li>Prezident <span class="d">– hlava štátu, veliteľ, menuje vládu/sudcov/prokurátora, veto, 5 r., 2×</span></li>
-      <li>Vláda <span class="d">– kolektívny orgán, zbor ministrov, predseda vlády, 4 roky, nedôvera</span></li></ul></li>
+      <li>Prezident <span class="d">– hlava štátu, veliteľ, menuje vládu/sudcov/prokurátora, veto, priamo volený, 5 r., 2×</span></li>
+      <li>Vláda <span class="d">– kolektívny orgán, zbor ministrov, predseda vlády, nie je volená (prezident na návrh NR), nedôvera</span></li></ul></li>
     <li><span class="n1">5. Justícia</span> <span class="d">– Ústavný súd a Najvyšší súd SR</span></li>
    </ul></li></ul>`,
   sections:[
@@ -263,10 +263,14 @@ const TOPICS = [
       <ul><li>pri samospráve je <b>zdrojom moci občania</b></li>
           <li><b>samospráva je volená</b></li>
           <li>na Slovensku je asi <b>2 900 miest a obcí</b></li></ul>
-      <p><b>Bratislava</b> má dve úrovne:</p>
-      <ul><li><b>primátor + mestské zastupiteľstvo</b> (ako „parlament“ mesta)</li>
-          <li><b>17 mestských častí</b>, každá má <b>starostu</b> a <b>miestne zastupiteľstvo</b></li></ul>
-      <p><b>Občania volia</b>: <b>primátora</b>, <b>svojho starostu</b>, <b>mestské zastupiteľstvo</b> aj <b>miestne zastupiteľstvo</b>.</p>
+      <p><b>Bratislava</b> má <b>2 stupne samosprávy</b>:</p>
+      <ul><li><b>1. primátor + mestské zastupiteľstvo</b> (ako „parlament“ mesta)</li>
+          <li><b>2. 17 mestských častí</b>, každá má <b>starostu</b> a <b>miestne zastupiteľstvo</b></li></ul>
+      <p><b>Primátora kontroluje mestské zastupiteľstvo</b>, <b>starostu kontroluje miestne zastupiteľstvo</b>.</p>
+      <p><b>Občania volia</b>: <b>primátora</b> (teraz Matúš Vallo), <b>svojho starostu</b>, <b>mestské zastupiteľstvo</b> a <b>miestne zastupiteľstvo</b>, a za kraj aj <b>župana a župné zastupiteľstvo</b>. Ľudia, ktorých volíme, sú <b>kandidáti</b>.</p>
+      <div class="tipbox"><span class="nl">Kto koho volí (nákres od Lucie a Juraja)</span>
+       <b>Občania</b> priamo volia: <b>obce</b> a <b>kraje</b> (samospráva), <b>NR SR</b> (150 poslancov, na 4 roky) a <b>prezidenta</b> (na 5 rokov).<br>
+       <b>Vládu</b> občania nevolia: <b>NR SR → vláda ← prezident</b> (prezident ju menuje, NR SR ju musí podporiť).</div>
       <div class="easy"><span class="nl">Jednoducho povedané</span>Samospráva = obec alebo mesto si o svojich veciach (cesty, škôlky, smeti) rozhoduje samo. O tom, kto rozhoduje, rozhodnú obyvatelia vo voľbách. Primátor je „šéf“ celého mesta, starosta je „šéf“ jednej mestskej časti (napr. Petržalky).</div>`,
      facts:[
       {t:"Samospráva: zdrojom moci sú občania", kw:[["samosprav"],["obcan","obyvatel","ludi"]]},
@@ -275,7 +279,11 @@ const TOPICS = [
       {t:"Bratislava: primátor + mestské zastupiteľstvo", kw:[["primator"],["mestsk"]]},
       {t:"17 mestských častí", kw:[["17"]]},
       {t:"Mestská časť: starosta + miestne zastupiteľstvo", kw:[["starost"],["miestn"]]},
-      {t:"Občania volia primátora, starostu, mestské aj miestne zastupiteľstvo", kw:[["voli","volia","volime"],["primator"],["starost"]]}
+      {t:"Občania volia primátora, starostu, mestské aj miestne zastupiteľstvo", kw:[["voli","volia","volime"],["primator"],["starost"]]},
+      {t:"Bratislava má 2 stupne samosprávy", kw:[["2 stup","dva stup","dve urov","2 urov","dvojstup","dve stup"]]},
+      {t:"Primátora kontroluje mestské a starostu miestne zastupiteľstvo", kw:[["kontrol"],["zastupitel"]]},
+      {t:"Za kraj volíme župana a župné zastupiteľstvo", kw:[["zupan","zupn"]]},
+      {t:"Ľudia, ktorých volíme, sú kandidáti", kw:[["kandidat"]]}
      ]},
    { name:"Deľba moci", kw:[["delb","rozdelen","zlozk"]],
      learn:`
@@ -296,16 +304,16 @@ const TOPICS = [
       <ul><li><b>150 poslancov</b></li>
           <li>volí sa na <b>4 roky</b></li>
           <li><b>5 % kvórum</b> na získanie mandátu (strana musí mať aspoň 5 % hlasov, aby sa dostala do parlamentu)</li>
-          <li><b>schvaľuje zákony</b></li></ul>
+          <li>čo robí: <b>1) schvaľuje zákony</b>, <b>2) odvoláva vládu</b></li></ul>
       <table class="tbl"><tr><th>väčšina</th><th>koľko hlasov</th></tr>
        <tr><td>ústavná väčšina</td><td><b>90</b> poslancov</td></tr>
        <tr><td>kvalifikovaná väčšina</td><td><b>76</b> poslancov</td></tr>
        <tr><td>jednoduchá väčšina</td><td><b>väčšina z prítomných</b> poslancov</td></tr></table>
       <div class="easy"><span class="nl">Jednoducho povedané</span>90 = 3/5 zo 150, treba ich na zmenu ústavy. 76 = viac ako polovica zo všetkých 150. Jednoduchá väčšina = stačí viac ako polovica z tých, čo práve sedia v sále.</div>
       <p><b>Referendum</b> = <b>ľudové hlasovanie</b>:</p>
-      <ul><li>môže hlasovať <b>cca 4 milióny</b> ľudí (oprávnení voliči)</li>
-          <li>otázka musí byť tvorená na <b>áno / nie</b></li>
-          <li><b>platné</b> je, keď príde <b>aspoň 1/2 všetkých</b> oprávnených voličov</li>
+      <ul><li>hlasovať môžu <b>všetci, čo majú 18 rokov</b>, to je <b>cca 4 milióny</b> ľudí (oprávnení voliči)</li>
+          <li>referendová otázka musí byť tvorená na <b>áno / nie</b></li>
+          <li><b>platné</b> je, len keď príde <b>aspoň 1/2 všetkých</b> oprávnených voličov (Lucia: „keď hlasuje <b>nadpolovičná väčšina</b>“)</li>
           <li><b>zákaz referenda o daniach a ľudských právach</b></li></ul>`,
      facts:[
       {t:"Legislatíva = NR SR a referendum", kw:[["referend"]]},
@@ -313,6 +321,8 @@ const TOPICS = [
       {t:"NR SR sa volí na 4 roky", kw:[["4 rok","styri rok","4rok","4 roc","4-roc","4-rok"]]},
       {t:"5 % kvórum na získanie mandátu", kw:[["5 perc","5perc","pat perc","5-perc"]]},
       {t:"NR SR schvaľuje zákony", kw:[["schval","prijima","tvori","vytvara","pise"],["zakon"]]},
+      {t:"NR SR odvoláva vládu", kw:[["odvolav","odvola vlad","odvolat vlad","odvolat celu"]]},
+      {t:"V referende môžu hlasovať všetci od 18 rokov", kw:[["18"]]},
       {t:"Ústavná väčšina: 90 poslancov", kw:[["90"]]},
       {t:"Kvalifikovaná väčšina: 76 poslancov", kw:[["76"]]},
       {t:"Jednoduchá väčšina: väčšina z prítomných", kw:[["pritomn"]]},
@@ -332,15 +342,17 @@ const TOPICS = [
           <li>má <b>obmedzené právo veta</b> (môže vrátiť zákon do NR SR)</li>
           <li><b>menuje sudcov</b></li>
           <li><b>menuje generálneho prokurátora</b></li>
+          <li>je <b>volený priamo občanmi</b></li>
           <li>volený na <b>5 rokov</b></li>
           <li>môže byť <b>iba 2× po sebe</b></li></ul>
       <p><b>Vláda SR</b>:</p>
       <ul><li><b>kolektívny orgán</b></li>
           <li><b>zbor ministrov</b></li>
           <li><b>na čele predseda vlády</b> = premiér = prvý minister (v Nemecku a Rakúsku sa volá <b>kancelár</b>)</li>
-          <li>na <b>4 roky</b></li>
+          <li><b>nie je volená</b>: <b>menuje ju prezident, ale len na návrh NR SR</b> (Lucia to má s výkričníkmi!)</li>
+          <li>funguje <b>4 roky</b> (do ďalších volieb do NR SR)</li>
           <li>keď <b>NR SR vysloví nedôveru ministrovi</b>, <b>prezident ho musí odvolať</b></li></ul>
-      <div class="easy"><span class="nl">Jednoducho povedané</span>Prezident je „tvár“ štátu a vymenúva dôležitých ľudí. Vláda (premiér a ministri) robí každodennú prácu: riadi ministerstvá, školstvo, zdravotníctvo, financie. Vládu ľudia nevolia priamo, vzíde z volieb do NR SR.</div>`,
+      <div class="easy"><span class="nl">Jednoducho povedané</span>Prezident je „tvár“ štátu a vymenúva dôležitých ľudí. Vláda (premiér a ministri) robí každodennú prácu: riadi ministerstvá, školstvo, zdravotníctvo, financie. Vládu ľudia nevolia priamo, vzíde z volieb do NR SR: vláda potrebuje podporu väčšiny poslancov (aspoň <b>76</b>, Lucia to má v nákrese zakrúžkované).</div>`,
      facts:[
       {t:"Exekutíva = prezident a vláda", kw:[["prezident"],["vlad"]]},
       {t:"Prezident je hlava štátu", kw:[["hlav"]]},
@@ -349,6 +361,8 @@ const TOPICS = [
       {t:"Prezident má obmedzené právo veta", kw:[["vet"]]},
       {t:"Prezident menuje sudcov", kw:[["sudc"]]},
       {t:"Prezident menuje generálneho prokurátora", kw:[["prokurator"]]},
+      {t:"Prezident je volený priamo občanmi", kw:[["priam"]]},
+      {t:"Vláda nie je volená, menuje ju prezident na návrh NR SR", kw:[["navrh","nie je volen","neni volen","nevol","menovan"]]},
       {t:"Prezident je volený na 5 rokov", kw:[["5 rok","pat rok","5rok","5-rok","5 roc","5-roc"]]},
       {t:"Prezident môže byť najviac 2× po sebe", kw:[["2x","2 x","dvakrat","2-krat","2 krat","2krat","dve obdob","2 obdob","po sebe"]]},
       {t:"Vláda je kolektívny orgán", kw:[["kolektiv"]]},
@@ -368,15 +382,15 @@ const TOPICS = [
   model:`
    <h3>Politický systém SR</h3>
    <h3>1. Samospráva</h3>
-   <p>Pri samospráve je <b>zdrojom moci občania</b> a samospráva je <b>volená</b>. Na Slovensku je asi <b>2 900 miest a obcí</b>. <b>Bratislava</b> má <b>primátora a mestské zastupiteľstvo</b> (ako parlament mesta) a <b>17 mestských častí</b>, kde je <b>starosta a miestne zastupiteľstvo</b>. Občania volia primátora, svojho starostu, mestské aj miestne zastupiteľstvo.</p>
+   <p>Pri samospráve je <b>zdrojom moci občania</b> a samospráva je <b>volená</b>. Na Slovensku je asi <b>2 900 miest a obcí</b>. <b>Bratislava</b> má <b>2 stupne samosprávy</b>: <b>primátora a mestské zastupiteľstvo</b> (ako parlament mesta) a <b>17 mestských častí</b>, kde je <b>starosta a miestne zastupiteľstvo</b>. Primátora kontroluje mestské zastupiteľstvo a starostu miestne zastupiteľstvo. Občania volia primátora, svojho starostu, mestské aj miestne zastupiteľstvo a v kraji <b>župana a župné zastupiteľstvo</b>. Ľudia, ktorých volíme, sú kandidáti.</p>
    <h3>2. Deľba moci</h3>
    <p>Štátna moc je rozdelená na tri zložky (horizontálna deľba moci): <b>legislatíva</b> (NR SR), <b>exekutíva</b> (prezident a vláda SR) a <b>justícia</b> (Ústavný a Najvyšší súd SR).</p>
    <h3>3. Legislatíva</h3>
-   <p>Legislatívu tvorí <b>NR SR</b> a <b>referendum</b>. NR SR má <b>150 poslancov</b>, volí sa na <b>4 roky</b> a na získanie mandátu treba <b>5 % kvórum</b>. NR SR <b>schvaľuje zákony</b>. <b>Ústavná väčšina</b> je 90 poslancov, <b>kvalifikovaná</b> 76 poslancov a <b>jednoduchá väčšina</b> je väčšina z prítomných.</p>
-   <p><b>Referendum</b> je ľudové hlasovanie, môže hlasovať asi 4 milióny ľudí. Otázka musí byť na <b>áno/nie</b>. Referendum je <b>platné</b>, keď príde aspoň <b>polovica</b> všetkých oprávnených voličov. Referendum <b>nesmie byť o daniach a ľudských právach</b>.</p>
+   <p>Legislatívu tvorí <b>NR SR</b> a <b>referendum</b>. NR SR má <b>150 poslancov</b>, volí sa na <b>4 roky</b> a na získanie mandátu treba <b>5 % kvórum</b>. NR SR <b>schvaľuje zákony</b> a <b>odvoláva vládu</b>. <b>Ústavná väčšina</b> je 90 poslancov, <b>kvalifikovaná</b> 76 poslancov a <b>jednoduchá väčšina</b> je väčšina z prítomných.</p>
+   <p><b>Referendum</b> je ľudové hlasovanie, môžu hlasovať všetci od <b>18 rokov</b>, to je asi 4 milióny ľudí. Otázka musí byť na <b>áno/nie</b>. Referendum je <b>platné</b>, keď príde aspoň <b>polovica</b> všetkých oprávnených voličov. Referendum <b>nesmie byť o daniach a ľudských právach</b>.</p>
    <h3>4. Exekutíva</h3>
-   <p>Exekutívu tvorí <b>prezident</b> a <b>vláda</b>. Prezident je <b>hlava štátu</b> a <b>vrchný veliteľ ozbrojených síl</b>. <b>Menuje vládu SR</b>, <b>sudcov</b> a <b>generálneho prokurátora</b> a má <b>obmedzené právo veta</b>. Volí sa na <b>5 rokov</b> a môže byť <b>iba 2× po sebe</b>.</p>
-   <p><b>Vláda SR</b> je <b>kolektívny orgán</b>, <b>zbor ministrov</b>, na čele ktorého je <b>predseda vlády</b> (premiér, prvý minister; v Nemecku a Rakúsku kancelár). Vláda je na 4 roky. Keď NR SR vysloví ministrovi <b>nedôveru</b>, prezident ho musí <b>odvolať</b>.</p>
+   <p>Exekutívu tvorí <b>prezident</b> a <b>vláda</b>. Prezident je <b>hlava štátu</b> a <b>vrchný veliteľ ozbrojených síl</b>. <b>Menuje vládu SR</b>, <b>sudcov</b> a <b>generálneho prokurátora</b> a má <b>obmedzené právo veta</b>. Je <b>volený priamo občanmi</b> na <b>5 rokov</b> a môže byť <b>iba 2× po sebe</b>.</p>
+   <p><b>Vláda SR</b> je <b>kolektívny orgán</b>, <b>zbor ministrov</b>, na čele ktorého je <b>predseda vlády</b> (premiér, prvý minister; v Nemecku a Rakúsku kancelár). Vláda <b>nie je volená</b>, <b>menuje ju prezident, ale len na návrh NR SR</b>. Keď NR SR vysloví ministrovi <b>nedôveru</b>, prezident ho musí <b>odvolať</b>.</p>
    <h3>5. Justícia</h3>
    <p>Súdnu moc majú súdy, najmä <b>Ústavný súd SR</b> a <b>Najvyšší súd SR</b>.</p>`
 }
@@ -436,7 +450,7 @@ function home(){
      <li>Na konci si prejdi skratky a odškrtni, či máš všetko.</li>
     </ol>
    </div>
-   <p class="foot">Učivo je presne z tvojho zošita. Veci navyše sú v sivých prerušovaných rámčekoch. Oba názvy tém som odhadol podľa zošita.</p>`;
+   <p class="foot">Učivo je presne z tvojho zošita. Veci navyše sú v sivých prerušovaných rámčekoch. Oba názvy tém som odhadol podľa zošita. Pri politickom systéme SR sú doplnené aj poznámky Lucie a Juraja.</p>`;
 }
 
 function openTopic(id){
