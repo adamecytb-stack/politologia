@@ -462,7 +462,7 @@ function openTopic(id){
    <div class="card"><h2>Kostra</h2><div class="tree">${T.tree}</div></div>
    <button class="btn" onclick="learn()">1 · Uč sa (učivo po častiach)</button>
    <button class="btn" onclick="skel()">2 · Kostra spamäti</button>
-   <button class="btn" onclick="part(0)">3 · Po častiach</button>
+   <button class="btn" onclick="partW(0)">3 · Po častiach</button>
    <button class="btn" onclick="full()">4 · Napíš všetko (ako na písomke)</button>
    <div class="row2"><button class="btn soft" onclick="paper()">Písal som na papier</button><button class="btn soft" onclick="model()">Vzorová odpoveď</button></div>`;
 }
@@ -498,13 +498,13 @@ function skelCheck(){
     <h3>${ok} z ${n}</h3>${miss.length?`<p>Chýba: <b>${miss.join(", ")}</b></p>`:`<p>Super, kostru vieš.</p>`}
     <p class="small muted">Správne poradie: ${T.sections.map((s,i)=>(i+1)+". "+s.name).join(" · ")}</p></div>`;
   document.getElementById("skbtn").outerHTML = ok===n
-    ? `<div class="row2"><button class="btn soft" onclick="skel()">Ešte raz</button><button class="btn" onclick="part(0)">Ďalej: po častiach</button></div>`
+    ? `<div class="row2"><button class="btn soft" onclick="skel()">Ešte raz</button><button class="btn" onclick="partW(0)">Ďalej: po častiach</button></div>`
     : `<button class="btn" onclick="skel()">Skúsiť znova</button>`;
 }
 
 /* --- pisanie: po castiach / cele --- */
 let W = null; // {mode, si, facts, man:{}}
-function part(si){
+function partW(si){
   scrollTo(0,0);
   const s=T.sections[si];
   W={mode:"part", si, facts:s.facts.map((f,fi)=>({...f,si,key:si+"_"+fi})), man:{}};
@@ -543,8 +543,8 @@ function evalW(){
   renderRes();
   const nxt = W.mode==="part" && W.si+1<T.sections.length;
   document.getElementById("wbtn").innerHTML = `<div class="row2">
-    <button class="btn soft" onclick="${W.mode==="part"?`part(${W.si})`:"full()"}">Skúsiť znova</button>
-    ${W.mode==="part" ? (nxt?`<button class="btn" onclick="part(${W.si+1})">Ďalšia časť</button>`:`<button class="btn" onclick="full()">Teraz celé naraz</button>`)
+    <button class="btn soft" onclick="${W.mode==="part"?`partW(${W.si})`:"full()"}">Skúsiť znova</button>
+    ${W.mode==="part" ? (nxt?`<button class="btn" onclick="partW(${W.si+1})">Ďalšia časť</button>`:`<button class="btn" onclick="full()">Teraz celé naraz</button>`)
                       : `<button class="btn" onclick="openTopic('${T.id}')">Hotovo</button>`}</div>`;
   document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
 }
